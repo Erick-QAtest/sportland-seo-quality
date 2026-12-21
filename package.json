@@ -2,7 +2,13 @@
   "name": "sportland-seo-quality",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "playwright test --project=unit",
+    "test:research:audit": "playwright test tests/audit/research.audit.spec.ts --project=sitemap-audit --workers=1",
+    "test:research:smoke": "playwright test tests/seo/research-smoke.spec.ts --project=chromium --workers=1",
+    "quality:research": "npm run typecheck && npm run test:unit && npm run test:research:audit && npm run test:research:smoke"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
